@@ -31,21 +31,15 @@ namespace com.torinyan.PubTools.Editor.Components
         private SerializedProperty _itemPathProperty;
 
         public void OnEnable() {
-            _titleStyle = new(EditorStyles.boldLabel);
-            _titleStyle.fontSize += 6;
-            _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
-
             _iconProperty = serializedObject.FindProperty("Icon");
             _itemPathProperty = serializedObject.FindProperty("ItemPath");
         }
 
-        public override void OnInspectorGUI()
-        {
-            serializedObject.Update();
-
-            EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);
+        protected override void InternalOnGui() {
             EditorGUILayout.HelpBox(
-                "Torinyan Set Menu Icon is made for us to be able to set menu icons post-merge of addons.",
+                "Torinyan Set Menu Icon is made for us to be able to set menu icons post-merge of addons.\n\n" +
+                "To be able to test these addons, using the Editor's \"Run\" mode, `VRCFury` or `Modular Avatar` is required in your project.\n" +
+                "Without these packages the addons only work on a test build or avatar upload.",
                 MessageType.None
             );
 
@@ -53,8 +47,6 @@ namespace com.torinyan.PubTools.Editor.Components
             EditorGUILayout.PropertyField(_iconProperty, new GUIContent("Icon", "These new icon to set for the menu item"));
             EditorGUILayout.LabelField(new GUIContent("Item Path", "The menu item path to change the icon for"));
             EditorGUILayout.PropertyField(_itemPathProperty, GUIContent.none, true);
-
-            serializedObject.ApplyModifiedProperties();
         }
     }
 }

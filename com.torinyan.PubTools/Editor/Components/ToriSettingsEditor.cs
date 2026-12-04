@@ -16,6 +16,7 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 #if UNITY_EDITOR
+using UnityEditor;
 using UnityEngine;
 using VRC.SDK3.Avatars.Components;
 
@@ -33,15 +34,30 @@ namespace com.torinyan.PubTools.Editor.Components
             string result = target.name;
             Transform parent = target.parent;
 
-            while (null != parent && self != parent &&
-                !parent.TryGetComponent<VRCAvatarDescriptor>(out var _)
-            ) {
+            while (null != parent && self != parent && !parent.TryGetComponent<VRCAvatarDescriptor>(out var _)) {
                 result = $"{parent.name}/{result}";
                 parent = parent.parent;
             }
 
             return result;
         }
+
+        public override void OnInspectorGUI() {
+            if (null == _titleStyle || null == _editorTitleHeight) {
+                _titleStyle = new(EditorStyles.boldLabel);
+                _titleStyle.fontSize += 6;
+                _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
+            }
+
+            serializedObject.Update();
+            EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);
+
+            InternalOnGui();
+
+            serializedObject.ApplyModifiedProperties();
+        }
+
+        protected abstract void InternalOnGui();
     }
 }
 #endif

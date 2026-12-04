@@ -30,28 +30,20 @@ namespace com.torinyan.PubTools.Editor.Components
         private SerializedProperty _newBoundsProperty;
 
         public void OnEnable() {
-            _titleStyle = new(EditorStyles.boldLabel);
-            _titleStyle.fontSize += 6;
-            _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
-
             _newBoundsProperty = serializedObject.FindProperty("NewBounds");
         }
 
-        public override void OnInspectorGUI()
-        {
-            serializedObject.Update();
-
-            EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);
+        protected override void InternalOnGui() {
             EditorGUILayout.HelpBox(
-                "Torinyan Set Bounds is made for us to be able to set new bounds for child-meshes of this object.",
+                "Torinyan Set Bounds is made for us to be able to set new bounds for child-meshes of this object.\n\n" +
+                "To be able to test these addons, using the Editor's \"Run\" mode, `VRCFury` or `Modular Avatar` is required in your project.\n" +
+                "Without these packages the addons only work on a test build or avatar upload.",
                 MessageType.None
             );
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Bounds");
             EditorGUILayout.PropertyField(_newBoundsProperty, GUIContent.none, true);
-
-            serializedObject.ApplyModifiedProperties();
         }
     }
 }

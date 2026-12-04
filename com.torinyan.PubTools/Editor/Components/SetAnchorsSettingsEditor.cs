@@ -31,21 +31,15 @@ namespace com.torinyan.PubTools.Editor.Components
         private SerializedProperty _anchorOverrideProperty;
 
         public void OnEnable() {
-            _titleStyle = new(EditorStyles.boldLabel);
-            _titleStyle.fontSize += 6;
-            _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
-
             _rootBoneProperty = serializedObject.FindProperty("RootBone");
             _anchorOverrideProperty = serializedObject.FindProperty("AnchorOverride");
         }
 
-        public override void OnInspectorGUI()
-        {
-            serializedObject.Update();
-
-            EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);
+        protected override void InternalOnGui() {
             EditorGUILayout.HelpBox(
-                "Torinyan Set Anchors is made for us to be able to set new root-bones and anchor-overrides for child-meshes of this object.",
+                "Torinyan Set Anchors is made for us to be able to set new root-bones and anchor-overrides for child-meshes of this object.\n\n" +
+                "To be able to test these addons, using the Editor's \"Run\" mode, `VRCFury` or `Modular Avatar` is required in your project.\n" +
+                "Without these packages the addons only work on a test build or avatar upload.",
                 MessageType.None
             );
 
@@ -73,8 +67,6 @@ namespace com.torinyan.PubTools.Editor.Components
             }
 
             EditorGUILayout.PropertyField(_anchorOverrideProperty, GUIContent.none);
-
-            serializedObject.ApplyModifiedProperties();
         }
     }
 }

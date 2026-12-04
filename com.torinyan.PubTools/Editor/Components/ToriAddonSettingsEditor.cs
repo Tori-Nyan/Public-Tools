@@ -44,10 +44,6 @@ namespace com.torinyan.PubTools.Editor.Components
         private SerializedProperty _mergeAsChildProperty;
 
         public void OnEnable() {
-            _titleStyle = new(EditorStyles.boldLabel);
-            _titleStyle.fontSize += 6;
-            _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
-
             _animatorsProperty = serializedObject.FindProperty("Animators");
             _parametersProperty = serializedObject.FindProperty("Parameters");
             _menusProperty = serializedObject.FindProperty("Menus");
@@ -65,11 +61,7 @@ namespace com.torinyan.PubTools.Editor.Components
             _mergeAsChildProperty = serializedObject.FindProperty("MergeAsChild");
         }
 
-        public override void OnInspectorGUI()
-        {
-            serializedObject.Update();
-
-            EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);
+        protected override void InternalOnGui() {
             EditorGUILayout.HelpBox(
                 "The `Torinyan Addon` component is meant for official Torinyan addons.\n" +
                 "These components allow us to automatically apply addons to our avatars, without our end-users having to worry about manually applying them, or relying on external tooling.\n\n" +
@@ -166,8 +158,6 @@ namespace com.torinyan.PubTools.Editor.Components
                     "When enabled the object will be appended as a child-object. Else it'll be merged"
                 ));
             }
-
-            serializedObject.ApplyModifiedProperties();
         }
     }
 }
