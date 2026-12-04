@@ -76,6 +76,10 @@ namespace com.torinyan.PubTools.Editor.Tools
                     x is not ToriAddonSettings
                 )) {
                     switch (feature) {
+                        case MenuInstallerSettings: {
+                            MenuInstaller.Process((MenuInstallerSettings)feature);
+                            break;
+                        }
                         case SetMenuIconSettings: {
                             SetMenuIcon.Process((SetMenuIconSettings)feature);
                             break;

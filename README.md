@@ -24,6 +24,11 @@ To realize this, we'll have to make it ourselves. C:
 
 This feature relies on a component that can be added via the object component menu `Torinyan` / `Torinyan Addon`
 
+## Menu Installer
+
+A component that installs menus and parameters onto the target avatar. This feature in mainly here to bridge the gap until `Torinyan Addon` is done, but is also a nice-to-have.  
+This feature relies on a component that can be added via the object component menu `Torinyan` / `Menu Installer`
+
 ## Set Anchors
 
 A little component to update the root-bone and/or anchor override values for mesh-objects childed to the component's GameObject.  

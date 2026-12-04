@@ -1,3 +1,6 @@
+v0.1.5
+- Add Menu Installer component
+
 v0.1.4
 - Add Set Anchors component
 - Add Set Bounds component

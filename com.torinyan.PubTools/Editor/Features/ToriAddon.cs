@@ -34,11 +34,17 @@ namespace com.torinyan.PubTools.Editor.Features
             StateHolder.Parameter.AddRawParams(settings.Parameters.parameters);
 
             foreach (var menu in settings.Menus) {
-                string cleanPrefix = menu.Prefix.TrimStart('/');
+                string prefix, name, cleanPrefix = menu.Prefix.TrimStart('/').Trim();
                 int lastSlash = cleanPrefix.LastIndexOf('/');
 
-                string prefix = lastSlash < 0 ? string.Empty : cleanPrefix[..lastSlash];
-                string name = lastSlash < 0 ? cleanPrefix : cleanPrefix[(lastSlash + 1)..];
+                if (0 <= lastSlash) {
+                    prefix = cleanPrefix[..lastSlash];
+                    name = cleanPrefix[(lastSlash + 1)..];
+                } else {
+                    prefix = string.Empty;
+                    name = cleanPrefix;
+                }
+
                 StateHolder.Menu.AddSubmenu(prefix, name, menu.Menu, menu.Icon, menu.Parameter, menu.Value);
             }
 
