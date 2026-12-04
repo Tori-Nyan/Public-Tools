@@ -42,22 +42,37 @@ namespace com.torinyan.PubTools.Editor.Features
                 StateHolder.Menu.AddSubmenu(prefix, name, menu.Menu, menu.Icon, menu.Parameter, menu.Value);
             }
 
-            var mergeTarget = string.Empty;
+            Dictionary<string,string> pathRenames = new();
 
             if (settings.MergeArmature) {
-                // We should probably check and create empties if target is missing
-                string objectName = settings.MergeSource[(settings.MergeSource.LastIndexOf('/') + 1)..];
-                mergeTarget = $"{settings.MergeTarget}/{objectName}";
+                if (string.IsNullOrWhiteSpace(settings.MergeTarget))
+                    throw new InvalidOperationException("Merge Target should never be null or whitespace");
 
-                if (settings.MergeAsChild) {
-                    mergeTarget = ToriUtils.MakeUniqueName(
-                        mergeTarget,
-                        (candidate) => null != StateHolder.Avatar.transform.Find(candidate)
-                    );
-                    objectName = mergeTarget[(mergeTarget.LastIndexOf('/') + 1)..];
+                string validSource = string.IsNullOrEmpty(settings.MergeSource)
+                    ? settings.gameObject.name
+                    : settings.MergeSource;
+                string objectName;
+                Transform mergeSource;
+
+                if (validSource.Contains('/')) {
+                    objectName = validSource[(validSource.LastIndexOf('/') + 1)..];
+                    mergeSource = settings.transform.Find(validSource);
+                } else {
+                    objectName = validSource;
+                    mergeSource = settings.transform;
                 }
 
-                MergeArmature(settings.transform.Find(settings.MergeSource), settings.MergeTarget, objectName, settings.MergeAsChild);
+                string targetObjPath = $"{settings.MergeTarget}/{objectName}";
+
+                if (settings.MergeAsChild) {
+                    targetObjPath = ToriUtils.MakeUniqueName(
+                        targetObjPath,
+                        (candidate) => null != StateHolder.Avatar.transform.Find(candidate)
+                    );
+                    objectName = targetObjPath[(targetObjPath.LastIndexOf('/') + 1)..];
+                }
+
+                MergeArmature(validSource, mergeSource, settings.MergeTarget, objectName, settings.MergeAsChild, pathRenames);
             }
 
             if (settings.UpdateAnchors)
@@ -66,17 +81,21 @@ namespace com.torinyan.PubTools.Editor.Features
             if (settings.UpdateBounds)
                 StateHolder.Meshes.SetBounds(skinnedMeshes, settings.NewBounds);
 
-            foreach (var animator in settings.Animators) {
-                MergeAnimator(animator, settings.MergeSource, mergeTarget);
+            foreach (AddonAnimatorInfo animator in settings.Animators) {
+                MergeAnimator(animator, pathRenames);
             }
         }
 
-        private static void MergeArmature(Transform sourceObj, string parent, string name, bool asChild) {
+        private static void MergeArmature(string sourcePath, Transform sourceObj, string parentPath, string name, bool asChild, Dictionary<string,string> pathRenames) {
+            if (string.IsNullOrWhiteSpace(sourcePath) || null == sourceObj)
+                return;
+
+            pathRenames.Add(sourcePath, $"{parentPath}/{name}");
             // we have to prefix every animation property as well.. ._."
-            Transform parentObj = EnsureTargetExists(StateHolder.Avatar.transform, parent);
+            Transform parentObj = EnsureTargetExists(StateHolder.Avatar.transform, parentPath);
 
             if (null == parentObj)
-                throw new InvalidOperationException($"Unable to find or create target oject at path `{parent}`");
+                throw new InvalidOperationException($"Unable to find or create target oject at path `{parentPath}`");
 
             if (asChild) {
                 sourceObj.name = name;
@@ -135,7 +154,7 @@ namespace com.torinyan.PubTools.Editor.Features
             return parentObj;
         }
 
-        private static void MergeAnimator(AddonAnimatorInfo animator, string oldAnimPath, string newAnimPath) {
+        private static void MergeAnimator(AddonAnimatorInfo animator, Dictionary<string,string> pathRenames) {
             RuntimeAnimatorController srcCtrl = animator.Controller;
             AnimatorController dstCrtl = ToriUtils.GetOrCreateController(StateHolder.Avatar, StateHolder.IsHuman, animator.Type);
 
