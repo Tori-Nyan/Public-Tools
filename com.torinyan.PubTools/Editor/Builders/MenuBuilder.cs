@@ -161,7 +161,7 @@ namespace com.torinyan.PubTools.Editor.Builders
                 menu = newMenu;
             }
 
-            _mainMenu = LoadMenu(menu);
+            _mainMenu = LoadMenu(menu, menu.name);
             StateHolder.Avatar.expressionsMenu = _mainMenu.Asset;
         }
 
@@ -188,7 +188,7 @@ namespace com.torinyan.PubTools.Editor.Builders
                     }
                     case ControlType.SubMenu: {
                         menu.Items.Add(LoadMenu(
-                            item.subMenu, item.icon, item.parameter.name, item.value
+                            item.subMenu, item.name, item.icon, item.parameter.name, item.value
                         ));
                         break;
                     }
@@ -271,9 +271,9 @@ namespace com.torinyan.PubTools.Editor.Builders
             }
         }
 
-        private SubMenuItem LoadMenu(VRCExpressionsMenu menu, Texture2D icon = null, string parameter = "", float value = 1f) {
+        private SubMenuItem LoadMenu(VRCExpressionsMenu menu, string name, Texture2D icon = null, string parameter = "", float value = 1f) {
             SubMenuItem menuItem = new() {
-                Name = menu.name,
+                Name = name,
                 Icon = icon,
                 Parameter = parameter,
                 Value = value,

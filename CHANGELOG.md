@@ -1,3 +1,6 @@
+v0.1.6
+- Fix menu names of sub-menu items
+
 v0.1.5
 - Add Menu Installer component
 
