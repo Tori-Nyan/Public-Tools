@@ -1,3 +1,7 @@
+v0.1.7
+- Fix whitelist patch
+- Fix submenu handling
+
 v0.1.6
 - Fix menu names of sub-menu items
 

@@ -187,9 +187,23 @@ namespace com.torinyan.PubTools.Editor.Builders
                         break;
                     }
                     case ControlType.SubMenu: {
-                        menu.Items.Add(LoadMenu(
-                            item.subMenu, item.name, item.icon, item.parameter.name, item.value
-                        ));
+                        string assetPath = ToriUtils.MakeUniqueName(
+                            Path.Combine(ToriUtils.GeneratedAssetFolder, $"{item.name}{ToriUtils.GeneratedAssetSuffix}"),
+                            (candidate) => null != AssetDatabase.LoadMainAssetAtPath($"{candidate}.asset")
+                        ) + ".asset";
+
+                        VRCExpressionsMenu newMenuAsset = ScriptableObject.CreateInstance<VRCExpressionsMenu>();
+                        newMenuAsset.name = Path.GetFileNameWithoutExtension(assetPath);
+                        AssetDatabase.CreateAsset(newMenuAsset, assetPath);
+                        SubMenuItem newMenuItem = new() {
+                            Name = item.name,
+                            Asset = newMenuAsset,
+                            Icon = item.icon,
+                            Parameter = item.parameter.name,
+                            Value = item.value
+                        };
+                        menu.Items.Add(newMenuItem);
+                        ProcessControls(newMenuItem, item.subMenu.controls);
                         break;
                     }
                     case ControlType.TwoAxisPuppet: {

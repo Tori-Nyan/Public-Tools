@@ -15,7 +15,13 @@ namespace com.torinyan.PubTools.Editor
 {
     internal static class WhitelistPatch
     {
-        private readonly static string CToriAddonSettingsName = typeof(ToriAddonSettings).FullName;
+        private readonly static string[] CToriPublicUtilsNames = {
+            typeof(MenuInstallerSettings).FullName,
+            typeof(SetAnchorsSettings).FullName,
+            typeof(SetBoundsSettings).FullName,
+            typeof(SetMenuIconSettings).FullName,
+            typeof(ToriAddonSettings).FullName,
+        };
 
         [InitializeOnLoadMethod]
         static void Init() {
@@ -45,7 +51,7 @@ namespace com.torinyan.PubTools.Editor
         private static void PatchWhitelist(string type) {
             FieldInfo whitelistField = GetFieldInfoFromAnyAssembly(type, "ComponentTypeWhiteListCommon");
             string[] whitelist = (string[])whitelistField.GetValue(null);
-            ArrayUtility.Add(ref whitelist, CToriAddonSettingsName);
+            ArrayUtility.AddRange(ref whitelist, CToriPublicUtilsNames);
             whitelistField.SetValue(null, whitelist);
         }
 
