@@ -24,6 +24,11 @@ To realize this, we'll have to make it ourselves. C:
 
 This feature relies on a component that can be added via the object component menu `Torinyan` / `Torinyan Addon`
 
+## Add FT Meshes
+
+A component to add additional meshes to the VRChat native Face Tracking component.  
+This feature relies on a component that can be added via the object component menu `Torinyan` / `Add FT Meshes`
+
 ## Menu Installer
 
 A component that installs menus and parameters onto the target avatar. This feature in mainly here to bridge the gap until `Torinyan Addon` is done, but is also a nice-to-have.  

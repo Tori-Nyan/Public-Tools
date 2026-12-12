@@ -16,6 +16,7 @@ namespace com.torinyan.PubTools.Editor
     internal static class WhitelistPatch
     {
         private readonly static string[] CToriPublicUtilsNames = {
+            typeof(AddFTMeshesSettings).FullName,
             typeof(MenuInstallerSettings).FullName,
             typeof(SetAnchorsSettings).FullName,
             typeof(SetBoundsSettings).FullName,

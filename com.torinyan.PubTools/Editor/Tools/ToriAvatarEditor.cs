@@ -76,6 +76,10 @@ namespace com.torinyan.PubTools.Editor.Tools
                     x is not ToriAddonSettings
                 )) {
                     switch (feature) {
+                        case AddFTMeshesSettings: {
+                            AddFTMeshes.Process((AddFTMeshesSettings)feature);
+                            break;
+                        }
                         case MenuInstallerSettings: {
                             MenuInstaller.Process((MenuInstallerSettings)feature);
                             break;
