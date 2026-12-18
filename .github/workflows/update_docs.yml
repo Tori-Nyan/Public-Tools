@@ -3,6 +3,11 @@ name: Update Docs
 on:
   workflow_dispatch:
 
+defaults:
+  run:
+    shell: bash
+    working-directory: ./docs
+
 jobs:
   build:
     name: Build Docusaurus
