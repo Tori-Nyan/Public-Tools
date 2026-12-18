@@ -17,6 +17,7 @@ namespace com.torinyan.PubTools.Editor
     {
         private readonly static string[] CToriPublicUtilsNames = {
             typeof(AddFTMeshesSettings).FullName,
+            typeof(AddPhysboneColliderSettings).FullName,
             typeof(MenuInstallerSettings).FullName,
             typeof(SetAnchorsSettings).FullName,
             typeof(SetBoundsSettings).FullName,

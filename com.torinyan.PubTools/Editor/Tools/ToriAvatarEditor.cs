@@ -80,6 +80,10 @@ namespace com.torinyan.PubTools.Editor.Tools
                             AddFTMeshes.Process((AddFTMeshesSettings)feature);
                             break;
                         }
+                        case AddPhysboneColliderSettings: {
+                            AddPhysboneCollider.Process((AddPhysboneColliderSettings)feature);
+                            break;
+                        }
                         case MenuInstallerSettings: {
                             MenuInstaller.Process((MenuInstallerSettings)feature);
                             break;

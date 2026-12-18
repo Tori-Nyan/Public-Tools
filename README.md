@@ -29,6 +29,11 @@ This feature relies on a component that can be added via the object component me
 A component to add additional meshes to the VRChat native Face Tracking component.  
 This feature relies on a component that can be added via the object component menu `Torinyan` / `Add FT Meshes`
 
+## Add Physbone Collider
+
+A component to add additional colliders to a VRC Phys Bone.  
+This feature relies on a component that can be added via the object component menu `Torinyan` / `Add Physbone Collider`
+
 ## Menu Installer
 
 A component that installs menus and parameters onto the target avatar. This feature in mainly here to bridge the gap until `Torinyan Addon` is done, but is also a nice-to-have.  
