@@ -22,13 +22,14 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - name: Change To Docs Dir
+        run: cd docs
       - uses: actions/setup-node@v4
         with:
           node-version: 26
           cache: npm
       - name: Install and Build 🔧
         run: |
-          cd docs
           npm ci
           npm run build
       - name: Deploy 🚀
