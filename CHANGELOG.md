@@ -1,9 +1,9 @@
-v1.0.9
+v0.1.9
 - Improve Set Anchors UI
 - Add "Add Physbone Collider" component
 - Add proper documentation links to components
 
-v1.0.8
+v0.1.8
 - Add "Add FT Meshes" component
 
 v0.1.7
