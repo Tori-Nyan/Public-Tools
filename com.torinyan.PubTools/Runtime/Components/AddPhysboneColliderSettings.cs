@@ -22,6 +22,7 @@ using VRC.SDK3.Dynamics.PhysBone.Components;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     [AddComponentMenu("Torinyan/Add Physbone Collider")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/add-physbone-collider")]
     public class AddPhysboneColliderSettings : ToriComponent
     {
         [HideInInspector]

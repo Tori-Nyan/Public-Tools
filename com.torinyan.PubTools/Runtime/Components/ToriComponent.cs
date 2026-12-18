@@ -19,6 +19,6 @@ using UnityEngine;
 
 namespace com.torinyan.PubTools.Runtime.Components
 {
-    [HelpURL("https://github.com/Tori-Nyan/Public-Tools/blob/master/README.md")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools")]
     public abstract class ToriComponent : MonoBehaviour { }
 }

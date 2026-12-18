@@ -21,6 +21,9 @@
 /README.md.meta
 /\[Torinyan\] Generated Assets.meta
 /\[Torinyan\] Generated Assets/
+/docs.meta
+/docs/*.meta
+/docs/**/*.meta
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1

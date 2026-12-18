@@ -20,6 +20,7 @@ using UnityEngine;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     [AddComponentMenu("Torinyan/Set Menu Icon")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/set-menu-icon")]
     public class SetMenuIconSettings : ToriComponent
     {
         [HideInInspector]

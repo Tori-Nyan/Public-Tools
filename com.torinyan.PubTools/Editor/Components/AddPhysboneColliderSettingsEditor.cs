@@ -19,7 +19,6 @@
 using com.torinyan.PubTools.Runtime.Components;
 using UnityEditor;
 using UnityEngine;
-using VRC.SDK3.Avatars.Components;
 using VRC.SDK3.Dynamics.PhysBone.Components;
 
 namespace com.torinyan.PubTools.Editor.Components

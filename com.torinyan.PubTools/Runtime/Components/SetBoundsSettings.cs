@@ -20,6 +20,7 @@ using UnityEngine;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     [AddComponentMenu("Torinyan/Set Bounds")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/set-bounds")]
     public class SetBoundsSettings : ToriComponent
     {
         [HideInInspector]

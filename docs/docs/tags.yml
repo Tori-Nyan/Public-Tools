@@ -1,0 +1,17 @@
+tools:
+  label: 'Tools'
+  permalink: '/tools'
+  description: 'Docs related to Tools'
+
+components:
+  label: 'Components'
+  permalink: '/components'
+  description: 'Docs related to build-time components'
+
+in-development:
+  label: 'In Development'
+  description: 'Docs related to tools and components that are not ready for public use'
+
+completed:
+  label: 'Completed'
+  description: 'Docs related to tools and components that are ready for public use'

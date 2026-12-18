@@ -54,7 +54,7 @@ namespace com.torinyan.PubTools.Editor.Components
             ));
             EditorGUI.BeginChangeCheck();
             {
-                _rootBoneObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
+                _rootBoneObj = EditorGUILayout.ObjectField(GUIContent.none, _rootBoneObj, typeof(Transform), true) as Transform;
             }
             if (EditorGUI.EndChangeCheck() && null != _rootBoneObj) {
                 string path = GetPath(_rootBoneObj);
@@ -74,7 +74,7 @@ namespace com.torinyan.PubTools.Editor.Components
             ));
             EditorGUI.BeginChangeCheck();
             {
-                _anchorOverrideObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
+                _anchorOverrideObj = EditorGUILayout.ObjectField(GUIContent.none, _anchorOverrideObj, typeof(Transform), true) as Transform;
             }
             if (EditorGUI.EndChangeCheck() && null != _anchorOverrideObj) {
                 string path = GetPath(_anchorOverrideObj);
