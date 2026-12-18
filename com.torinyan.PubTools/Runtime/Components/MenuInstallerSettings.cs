@@ -22,7 +22,7 @@ using VRC.SDK3.Avatars.ScriptableObjects;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     [AddComponentMenu("Torinyan/Menu Installer")]
-    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/menu-installer")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/menu-installer")]
     public class MenuInstallerSettings : ToriComponent
     {
         [HideInInspector]

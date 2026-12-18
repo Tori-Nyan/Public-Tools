@@ -21,7 +21,7 @@ using UnityEngine;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     [AddComponentMenu("Torinyan/Add FT Meshes")]
-    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/add-ft-meshes")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/add-ft-meshes")]
     public class AddFTMeshesSettings : ToriComponent
     {
         [HideInInspector]

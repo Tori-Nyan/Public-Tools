@@ -22,7 +22,7 @@ using VRC.SDK3.Avatars.ScriptableObjects;
 namespace com.torinyan.PubTools.Runtime.Components
 {
     //[AddComponentMenu("Torinyan/Torinyan Addon"), DisallowMultipleComponent]
-    [HelpURL("https://tori-nyan.github.io/Public-Tools/components/torinyan-addon")]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/torinyan-addon")]
     public class ToriAddonSettings : ToriComponent
     {
         [HideInInspector]
