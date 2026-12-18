@@ -29,6 +29,11 @@ namespace com.torinyan.PubTools.Editor.Components
         protected GUIStyle _titleStyle;
         protected GUILayoutOption _editorTitleHeight;
 
+        protected VRCAvatarDescriptor GetAvatar() {
+            Transform self = (serializedObject.targetObject as Component).transform;
+            return self.GetComponentInParent<VRCAvatarDescriptor>(true);
+        }
+
         protected string GetPath(Transform target) {
             Transform self = (serializedObject.targetObject as Component).transform;
             string result = target.name;
@@ -37,6 +42,21 @@ namespace com.torinyan.PubTools.Editor.Components
             while (null != parent && self != parent && !parent.TryGetComponent<VRCAvatarDescriptor>(out var _)) {
                 result = $"{parent.name}/{result}";
                 parent = parent.parent;
+            }
+
+            return result;
+        }
+
+        protected T GetAvatarComponent<T>(string path) where T : Component {
+            if (string.IsNullOrWhiteSpace(path))
+                return null;
+
+            VRCAvatarDescriptor avatar = GetAvatar();
+            T result = null;
+
+            if (null != avatar) {
+                Transform target = avatar.transform.Find(path);
+                target?.TryGetComponent(out result);
             }
 
             return result;

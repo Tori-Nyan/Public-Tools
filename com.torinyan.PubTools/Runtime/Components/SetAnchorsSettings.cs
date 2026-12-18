@@ -23,7 +23,7 @@ namespace com.torinyan.PubTools.Runtime.Components
     public class SetAnchorsSettings : ToriComponent
     {
         [HideInInspector]
-        public const string Version = "v1.0.0";
+        public const string Version = "v1.0.1";
 
         public string RootBone = string.Empty;
 

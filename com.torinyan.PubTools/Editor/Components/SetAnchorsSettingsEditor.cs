@@ -29,10 +29,15 @@ namespace com.torinyan.PubTools.Editor.Components
 
         private SerializedProperty _rootBoneProperty;
         private SerializedProperty _anchorOverrideProperty;
+        private Transform _rootBoneObj;
+        private Transform _anchorOverrideObj;
 
         public void OnEnable() {
             _rootBoneProperty = serializedObject.FindProperty("RootBone");
             _anchorOverrideProperty = serializedObject.FindProperty("AnchorOverride");
+
+            _rootBoneObj = GetAvatarComponent<Transform>(_rootBoneProperty.stringValue);
+            _anchorOverrideObj = GetAvatarComponent<Transform>(_anchorOverrideProperty.stringValue);
         }
 
         protected override void InternalOnGui() {
@@ -47,26 +52,42 @@ namespace com.torinyan.PubTools.Editor.Components
             EditorGUILayout.LabelField(new GUIContent("Root Bone",
                 "Object path to the new Root Bone for the mesh, leave empty to keep the original."
             ));
-            Transform anchorObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
-
-            if (null != anchorObj) {
-                string path = GetPath(anchorObj);
+            EditorGUI.BeginChangeCheck();
+            {
+                _rootBoneObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
+            }
+            if (EditorGUI.EndChangeCheck() && null != _rootBoneObj) {
+                string path = GetPath(_rootBoneObj);
                 _rootBoneProperty.stringValue = path;
             }
 
-            EditorGUILayout.PropertyField(_rootBoneProperty, GUIContent.none);
+            EditorGUI.BeginChangeCheck();
+            {
+                EditorGUILayout.PropertyField(_rootBoneProperty, GUIContent.none);
+            }
+            if (EditorGUI.EndChangeCheck() && !string.IsNullOrWhiteSpace(_rootBoneProperty.stringValue)) {
+                _rootBoneObj = GetAvatarComponent<Transform>(_rootBoneProperty.stringValue);
+            }
 
             EditorGUILayout.LabelField(new GUIContent("Anchor Override",
                 "Object path to the new Anchor Override for the mesh, leave empty to keep the original."
             ));
-            Transform anchorOverrideObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
-
-            if (null != anchorOverrideObj) {
-                string path = GetPath(anchorOverrideObj);
+            EditorGUI.BeginChangeCheck();
+            {
+                _anchorOverrideObj = EditorGUILayout.ObjectField(GUIContent.none, null, typeof(Transform), true) as Transform;
+            }
+            if (EditorGUI.EndChangeCheck() && null != _anchorOverrideObj) {
+                string path = GetPath(_anchorOverrideObj);
                 _anchorOverrideProperty.stringValue = path;
             }
 
-            EditorGUILayout.PropertyField(_anchorOverrideProperty, GUIContent.none);
+            EditorGUI.BeginChangeCheck();
+            {
+                EditorGUILayout.PropertyField(_anchorOverrideProperty, GUIContent.none);
+            }
+            if (EditorGUI.EndChangeCheck() && !string.IsNullOrWhiteSpace(_anchorOverrideProperty.stringValue)) {
+                _anchorOverrideObj = GetAvatarComponent<Transform>(_anchorOverrideProperty.stringValue);
+            }
         }
     }
 }
