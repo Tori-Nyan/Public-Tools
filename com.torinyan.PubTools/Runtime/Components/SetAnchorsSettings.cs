@@ -19,7 +19,7 @@ using UnityEngine;
 
 namespace com.torinyan.PubTools.Runtime.Components
 {
-    [AddComponentMenu("Torinyan/Set Anchors")]
+    [AddComponentMenu("Torinyan/Set Anchors"), DisallowMultipleComponent]
     [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/set-anchors")]
     public class SetAnchorsSettings : ToriComponent
     {

@@ -19,7 +19,7 @@ using UnityEngine;
 
 namespace com.torinyan.PubTools.Runtime.Components
 {
-    [AddComponentMenu("Torinyan/Set Bounds")]
+    [AddComponentMenu("Torinyan/Set Bounds"), DisallowMultipleComponent]
     [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/set-bounds")]
     public class SetBoundsSettings : ToriComponent
     {
