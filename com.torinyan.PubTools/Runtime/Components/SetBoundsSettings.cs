@@ -24,7 +24,7 @@ namespace com.torinyan.PubTools.Runtime.Components
     public class SetBoundsSettings : ToriComponent
     {
         [HideInInspector]
-        public const string Version = "v1.0.0";
+        public const string Version = "v1.0.1";
 
         public Bounds NewBounds = new(Vector3.zero, new(2f, 2f, 2f));
     }

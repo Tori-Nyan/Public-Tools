@@ -1,3 +1,9 @@
+v0.1.11
+- Fix component versioning (whoops)
+
+v0.1.10
+- Disallow multiple components for SetAnchors and SetBounds, would only cause conflicts.
+
 v0.1.9
 - Improve Set Anchors UI
 - Add "Add Physbone Collider" component
