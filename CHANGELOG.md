@@ -1,3 +1,8 @@
+v0.1.12
+- Add "Mesh Settings" component
+- Merge similar mesh features into a single class
+- Fix disabled objects not being processed
+
 v0.1.11
 - Fix component versioning (whoops)
 
