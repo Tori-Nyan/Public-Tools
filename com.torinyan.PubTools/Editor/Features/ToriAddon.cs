@@ -28,8 +28,8 @@ namespace com.torinyan.PubTools.Editor.Features
     internal static class ToriAddon
     {
         public static void Process(ToriAddonSettings settings) {
-            SkinnedMeshRenderer[] skinnedMeshes = settings.GetComponentsInChildren<SkinnedMeshRenderer>();
-            MeshRenderer[] staticMeshes = settings.GetComponentsInChildren<MeshRenderer>();
+            SkinnedMeshRenderer[] skinnedMeshes = settings.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            MeshRenderer[] staticMeshes = settings.GetComponentsInChildren<MeshRenderer>(true);
 
             StateHolder.Parameter.AddRawParams(settings.Parameters.parameters);
 
