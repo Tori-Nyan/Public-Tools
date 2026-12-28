@@ -15,18 +15,21 @@
 * You should have received a copy of the GNU General Public License
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
-#if UNITY_EDITOR
-using com.torinyan.PubTools.Runtime.Components;
 using UnityEngine;
 
-namespace com.torinyan.PubTools.Editor.Features
+namespace com.torinyan.PubTools.Runtime.Components
 {
-    internal static class SetBounds
+    [AddComponentMenu("Torinyan/Mesh Settings"), DisallowMultipleComponent]
+    [HelpURL("https://tori-nyan.github.io/Public-Tools-Docs/components/mesh-settings")]
+    public class MeshSettings : ToriComponent
     {
-        public static void Process(SetBoundsSettings settings) {
-            SkinnedMeshRenderer[] skinnedMeshes = settings.GetComponentsInChildren<SkinnedMeshRenderer>();
-            StateHolder.Meshes.SetBounds(skinnedMeshes, settings.NewBounds);
-        }
+        [HideInInspector]
+        public const string Version = "v1.0.0";
+
+        public string RootBone = string.Empty;
+
+        public string AnchorOverride = string.Empty;
+
+        public Bounds NewBounds = new(Vector3.zero, new(2f, 2f, 2f));
     }
 }
-#endif

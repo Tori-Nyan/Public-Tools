@@ -49,20 +49,11 @@ namespace com.torinyan.PubTools.Editor.Tools
 
                 // Features that should process before ToriAddons
                 foreach (var feature in components.Where(x =>
+                    x is MeshSettings ||
                     x is SetAnchorsSettings ||
                     x is SetBoundsSettings
                 )) {
-                    switch (feature) {
-                        case SetAnchorsSettings: {
-                            SetAnchors.Process((SetAnchorsSettings)feature);
-                            break;
-                        }
-                        case SetBoundsSettings: {
-                            SetBounds.Process((SetBoundsSettings)feature);
-                            break;
-                        }
-                        default: break;
-                    }
+                    UpdateMesh.Process(feature);
                 }
 
                 foreach (var addon in components.Where(x => x is ToriAddonSettings)) {
@@ -71,6 +62,7 @@ namespace com.torinyan.PubTools.Editor.Tools
 
                 // Features that should process ofter ToriAddons, or don't have any real impact
                 foreach (var feature in components.Where(x =>
+                    x is not MeshSettings &&
                     x is not SetAnchorsSettings &&
                     x is not SetBoundsSettings &&
                     x is not ToriAddonSettings
