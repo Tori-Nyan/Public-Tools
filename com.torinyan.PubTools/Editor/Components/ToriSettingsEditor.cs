@@ -28,6 +28,7 @@ namespace com.torinyan.PubTools.Editor.Components
 
         protected GUIStyle _titleStyle;
         protected GUILayoutOption _editorTitleHeight;
+        protected float _itemSize { get; private set; } = EditorGUIUtility.singleLineHeight;
 
         protected VRCAvatarDescriptor GetAvatar() {
             Transform self = (serializedObject.targetObject as Component).transform;
@@ -68,6 +69,8 @@ namespace com.torinyan.PubTools.Editor.Components
                 _titleStyle.fontSize += 6;
                 _editorTitleHeight = GUILayout.Height(_titleStyle.CalcSize(CEditorTitle).y);
             }
+
+            _itemSize = EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
             serializedObject.Update();
             EditorGUILayout.LabelField(CEditorTitle, _titleStyle, _editorTitleHeight);

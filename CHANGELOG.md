@@ -1,3 +1,8 @@
+v0.1.13
+- Optimize menu path handling
+- Improve ToriAddon editor
+- Fix ToriAddon array item initialization
+
 v0.1.12
 - Add "Mesh Settings" component
 - Merge similar mesh features into a single class

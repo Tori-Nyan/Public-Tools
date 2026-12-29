@@ -26,7 +26,7 @@ namespace com.torinyan.PubTools.Runtime.Components
     public class ToriAddonSettings : ToriComponent
     {
         [HideInInspector]
-        public const string Version = "v0.0.1";
+        public const string Version = "v0.0.2";
 
         public AddonAnimatorInfo[] Animators = Array.Empty<AddonAnimatorInfo>();
 

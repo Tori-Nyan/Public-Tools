@@ -21,6 +21,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using com.torinyan.PubTools.Runtime;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -72,18 +73,19 @@ namespace com.torinyan.PubTools.Editor
             }
         }
 
-        public static AnimatorController GetOrCreateController(VRCAvatarDescriptor avatar, bool isHuman, VRCAvatarDescriptor.AnimLayerType type) {
+        public static AnimatorController GetOrCreateController(VRCAvatarDescriptor avatar, bool isHuman, AnimLayerType type) {
+            VRCAvatarDescriptor.AnimLayerType vrcType = (VRCAvatarDescriptor.AnimLayerType)type;
             avatar.customizeAnimationLayers = true;
             FixNullAnimatorCtrlArrays(avatar, isHuman);
 
             for (int i = 0; i < avatar.baseAnimationLayers.Length; i++) {
                 VRCAvatarDescriptor.CustomAnimLayer item = avatar.baseAnimationLayers[i];
 
-                if (type != item.type)
+                if (vrcType != item.type)
                     continue;
 
                 AnimatorController animator = (item.isDefault || null == item.animatorController)
-                    ? GetDefaultController(type)
+                    ? GetDefaultController(vrcType)
                     : (item.animatorController as AnimatorController);
                 item.animatorController = CloneAssetIfNotGenerated(animator);
                 item.isDefault = false;
@@ -95,11 +97,11 @@ namespace com.torinyan.PubTools.Editor
             for (int i = 0; i < avatar.specialAnimationLayers.Length; i++) {
                 VRCAvatarDescriptor.CustomAnimLayer item = avatar.specialAnimationLayers[i];
 
-                if (type != item.type)
+                if (vrcType != item.type)
                     continue;
 
                 AnimatorController animator = (item.isDefault || null == item.animatorController)
-                    ? GetDefaultController(type)
+                    ? GetDefaultController(vrcType)
                     : (item.animatorController as AnimatorController);
                 item.animatorController = CloneAssetIfNotGenerated(animator);
                 item.isDefault = false;

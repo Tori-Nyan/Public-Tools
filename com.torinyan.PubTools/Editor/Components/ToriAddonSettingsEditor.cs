@@ -16,8 +16,10 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 #if UNITY_EDITOR
+using com.torinyan.PubTools.Runtime;
 using com.torinyan.PubTools.Runtime.Components;
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 
 namespace com.torinyan.PubTools.Editor.Components
@@ -28,8 +30,10 @@ namespace com.torinyan.PubTools.Editor.Components
         protected override GUIContent CEditorTitle => new($"Torinyan Addon {ToriAddonSettings.Version}");
 
         private SerializedProperty _animatorsProperty;
+        private ReorderableList _animatorsList;
         private SerializedProperty _parametersProperty;
         private SerializedProperty _menusProperty;
+        private ReorderableList _menusList;
 
         private SerializedProperty _updateBoundsProperty;
         private SerializedProperty _newBoundsProperty;
@@ -45,8 +49,67 @@ namespace com.torinyan.PubTools.Editor.Components
 
         public void OnEnable() {
             _animatorsProperty = serializedObject.FindProperty("Animators");
+            _animatorsList = new(serializedObject, _animatorsProperty) {
+                drawHeaderCallback = (rect) => EditorGUI.LabelField(rect, new GUIContent("Animators",
+                    "These animators will be appended to their specified controllers, found on the avatar"
+                )),
+                drawElementCallback = (rect, index, isActive, isFocused) => {
+                    SerializedProperty element = _animatorsList.serializedProperty.GetArrayElementAtIndex(index);
+                    var controller = element.FindPropertyRelative("Controller");
+
+                    Rect itemRect = new(rect.x, rect.y, rect.width, EditorGUIUtility.singleLineHeight);
+                    EditorGUI.LabelField(itemRect, new GUIContent($"Animator - {controller.objectReferenceValue?.name ?? index.ToString()}"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, controller, new GUIContent("Controller"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, element.FindPropertyRelative("Type"), new GUIContent("Type"));
+                },
+                elementHeightCallback = (index) => 0 < _menusList.count ? _itemSize * 3 : EditorGUIUtility.singleLineHeight,
+                onAddCallback = (list) => {
+                    int newIdx = _animatorsProperty.arraySize++;
+                    SerializedProperty newElement = _animatorsProperty.GetArrayElementAtIndex(newIdx);
+                    newElement.FindPropertyRelative("Type").enumValueFlag = (int)AnimLayerType.FX;
+                }
+            };
             _parametersProperty = serializedObject.FindProperty("Parameters");
             _menusProperty = serializedObject.FindProperty("Menus");
+            _menusList = new(serializedObject, _menusProperty) {
+                drawHeaderCallback = (rect) => EditorGUI.LabelField(rect, new GUIContent("Menus",
+                    "These menus will be appended at their specified prefix. Missing menus will be created and duplicate menus will be merged."
+                )),
+                drawElementCallback = (rect, index, isActive, isFocused) => {
+                    SerializedProperty element = _menusList.serializedProperty.GetArrayElementAtIndex(index);
+                    var prefix = element.FindPropertyRelative("Prefix");
+
+                    Rect itemRect = new(rect.x, rect.y, rect.width, EditorGUIUtility.singleLineHeight);
+                    EditorGUI.LabelField(itemRect, new GUIContent($"Menu - {prefix.stringValue}"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, prefix, new GUIContent("Prefix"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, element.FindPropertyRelative("Menu"), new GUIContent("Menu"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, element.FindPropertyRelative("Icon"), new GUIContent("Icon"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, element.FindPropertyRelative("Parameter"), new GUIContent("Parameter"));
+
+                    itemRect.y += _itemSize;
+                    EditorGUI.PropertyField(itemRect, element.FindPropertyRelative("Value"), new GUIContent("Value"));
+                },
+                elementHeightCallback = (index) => 0 < _menusList.count ? _itemSize * 6 : EditorGUIUtility.singleLineHeight,
+                onAddCallback = (list) => {
+                    int newIdx = _menusProperty.arraySize++;
+                    SerializedProperty newElement = _menusProperty.GetArrayElementAtIndex(newIdx);
+                    newElement.FindPropertyRelative("Prefix").stringValue = string.Empty;
+                    newElement.FindPropertyRelative("Parameter").stringValue = string.Empty;
+                    newElement.FindPropertyRelative("Value").floatValue = 1f;
+                }
+            };
 
             _updateBoundsProperty = serializedObject.FindProperty("UpdateBounds");
             _newBoundsProperty = serializedObject.FindProperty("NewBounds");
@@ -72,16 +135,12 @@ namespace com.torinyan.PubTools.Editor.Components
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Addon Dependencies", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(_animatorsProperty, new GUIContent("Animators",
-                "These animators will be appended to their specified controllers, found on the avatar"
-            ), true);
+            _animatorsList.DoLayoutList();
             EditorGUILayout.LabelField(new GUIContent("Parameters",
                 "These parameters will be appended to the avatar's VRC expression parameters"
             ));
             EditorGUILayout.PropertyField(_parametersProperty, GUIContent.none, true);
-            EditorGUILayout.PropertyField(_menusProperty, new GUIContent("Menus",
-                "These menus will be appended at their specified prefix. Missing menus will be created and duplicate menus will be merged."
-            ), true);
+            _menusList.DoLayoutList();
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Mesh Settings", EditorStyles.boldLabel);

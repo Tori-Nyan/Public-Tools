@@ -22,11 +22,23 @@ using VRC.SDK3.Avatars.ScriptableObjects;
 
 namespace com.torinyan.PubTools.Runtime
 {
+    public enum AnimLayerType
+    {
+        Base = VRCAvatarDescriptor.AnimLayerType.Base,
+        Additive = VRCAvatarDescriptor.AnimLayerType.Additive,
+        Gesture = VRCAvatarDescriptor.AnimLayerType.Gesture,
+        Action = VRCAvatarDescriptor.AnimLayerType.Action,
+        FX = VRCAvatarDescriptor.AnimLayerType.FX,
+        Sitting = VRCAvatarDescriptor.AnimLayerType.Sitting,
+        TPose = VRCAvatarDescriptor.AnimLayerType.TPose,
+        IKPose = VRCAvatarDescriptor.AnimLayerType.IKPose
+    }
+
     [Serializable]
     public class AddonAnimatorInfo
     {
         public RuntimeAnimatorController Controller;
-        public VRCAvatarDescriptor.AnimLayerType Type = VRCAvatarDescriptor.AnimLayerType.FX;
+        public AnimLayerType Type = AnimLayerType.FX;
     }
 
     [Serializable]
