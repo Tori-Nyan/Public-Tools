@@ -398,9 +398,24 @@ namespace com.torinyan.PubTools.Editor.Builders
             return menu;
         }
 
+        public void AddSubmenu(string itemPath, Texture2D icon = null, string parameter = "", float value = 1f) {
+            SplitPath(itemPath, out var prefix, out var name);
+            SubMenuItem parent = GetParentMenu(prefix);
+            GetOrCreateMenu(parent, name, icon, parameter, value);
+        }
+
         public void AddSubmenu(string menuPrefix, string name, Texture2D icon = null, string parameter = "", float value = 1f) {
             SubMenuItem parent = GetParentMenu(menuPrefix);
             GetOrCreateMenu(parent, name, icon, parameter, value);
+        }
+
+        public void AddSubmenu(string itemPath, VRCExpressionsMenu menu, Texture2D icon = null, string parameter = "",
+            float value = 1f
+        ) {
+            SplitPath(itemPath, out var prefix, out var name);
+            SubMenuItem parent = GetParentMenu(prefix);
+            SubMenuItem menuItem = GetOrCreateMenu(parent, name, icon, parameter, value);
+            ProcessControls(menuItem, menu.controls);
         }
 
         public void AddSubmenu(string menuPrefix, string name, VRCExpressionsMenu menu, Texture2D icon = null, string parameter = "",
@@ -519,12 +534,7 @@ namespace com.torinyan.PubTools.Editor.Builders
         }
 
         public void SetIcon(string itemPath, Texture2D icon) {
-            string cleanPath = itemPath.TrimStart('/');
-            int lastSlash = cleanPath.LastIndexOf('/');
-
-            string prefix = lastSlash < 0 ? string.Empty : cleanPath[..lastSlash];
-            string name = lastSlash < 0 ? cleanPath : cleanPath[(lastSlash + 1)..];
-
+            SplitPath(itemPath, out string prefix, out string name);
             SubMenuItem parent = GetParentMenu(prefix);
             parent.SetIcon(name, icon);
         }
@@ -652,6 +662,19 @@ namespace com.torinyan.PubTools.Editor.Builders
 
                 asset.controls.Add(control);
                 ToriUtils.MarkDirty(asset);
+            }
+        }
+
+        private static void SplitPath(string path, out string prefix, out string name) {
+            string cleanPrefix = path.TrimStart('/').Trim();
+            int lastSlash = cleanPrefix.LastIndexOf('/');
+
+            if (0 <= lastSlash && cleanPrefix.Length - 1 > lastSlash) {
+                prefix = cleanPrefix[..lastSlash];
+                name = cleanPrefix[(lastSlash + 1)..];
+            } else {
+                prefix = string.Empty;
+                name = cleanPrefix;
             }
         }
     }

@@ -34,18 +34,7 @@ namespace com.torinyan.PubTools.Editor.Features
             StateHolder.Parameter.AddRawParams(settings.Parameters.parameters);
 
             foreach (var menu in settings.Menus) {
-                string prefix, name, cleanPrefix = menu.Prefix.TrimStart('/').Trim();
-                int lastSlash = cleanPrefix.LastIndexOf('/');
-
-                if (0 <= lastSlash) {
-                    prefix = cleanPrefix[..lastSlash];
-                    name = cleanPrefix[(lastSlash + 1)..];
-                } else {
-                    prefix = string.Empty;
-                    name = cleanPrefix;
-                }
-
-                StateHolder.Menu.AddSubmenu(prefix, name, menu.Menu, menu.Icon, menu.Parameter, menu.Value);
+                StateHolder.Menu.AddSubmenu(menu.Prefix, menu.Menu, menu.Icon, menu.Parameter, menu.Value);
             }
 
             Dictionary<string,string> pathRenames = new();
